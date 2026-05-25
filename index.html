@@ -1,0 +1,580 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Semprotulation Wisti Madani</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body,html{
+            width:100%;
+            height:100%;
+            overflow:hidden;
+            font-family:'Poppins',sans-serif;
+        }
+
+        /* BACKGROUND */
+
+        .background{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#312e81 100%);
+            z-index:-2;
+        }
+
+        canvas{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+        }
+
+        #starCanvas{
+            z-index:-1;
+        }
+
+        .container{
+            width:100%;
+            height:100%;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+            text-align:center;
+            padding:20px;
+        }
+
+        /* TITLE */
+
+        .title{
+            font-family:'Dancing Script',cursive;
+            color:white;
+            font-size:5rem;
+            opacity:0;
+            text-shadow:
+                0 0 10px rgba(255,255,255,.8),
+                0 0 20px rgba(255,215,0,.5);
+        }
+
+        /* MESSAGE */
+
+        .message{
+            margin-top:25px;
+            max-width:700px;
+            color:white;
+            font-size:1.2rem;
+            line-height:1.8;
+            opacity:0;
+            text-shadow:0 0 10px rgba(255,255,255,.3);
+        }
+
+        /* BUTTON */
+
+        .btn{
+            margin-top:40px;
+            padding:15px 35px;
+            border:none;
+            border-radius:50px;
+            cursor:pointer;
+            font-size:18px;
+            font-weight:600;
+            color:white;
+            background:linear-gradient(45deg,#2563eb,#7c3aed);
+            box-shadow:0 5px 20px rgba(59,130,246,.5);
+            transition:.3s;
+            opacity:0;
+            transform:scale(.5);
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+            box-shadow:0 5px 30px rgba(59,130,246,.8);
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            .title{
+                font-size:3rem;
+            }
+
+            .message{
+                font-size:1rem;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MUSIC -->
+
+    <audio id="bgMusic" loop>
+        <source src="golden hour.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- BACKGROUND -->
+
+    <div class="background"></div>
+
+    <canvas id="starCanvas"></canvas>
+    <canvas id="fireworkCanvas"></canvas>
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- CONTENT -->
+
+    <div class="container">
+
+        <h1 class="title">
+            Happy Semprotulation <br>
+            Wisti Madani 🎓✨
+        </h1>
+
+        <p class="message">
+            Selamat sempro, Wisti Madani 🎓✨ <br><br>
+
+            Perjuangan panjangmu akhirnya sampai di titik ini.
+            Semua rasa lelah, takut, dan overthinking yang selama ini kamu lewati akhirnya terbayarkan hari ini.
+
+            Semoga langkah selanjutnya selalu dimudahkan,
+            dilancarkan skripsinya,
+            dan semua impianmu tercapai satu per satu.
+
+            Aku bangga padamu dan akan selalu mendukungmu, Wisti! 🎉🎉
+        </p>
+
+        <button class="btn" id="btn">
+            Celebrate Sempro 🎓
+        </button>
+
+    </div>
+
+    <script>
+
+        /* MUSIC */
+
+        const music = document.getElementById("bgMusic");
+        window.addEventListener("load", () => {
+
+    music.volume = 0.7;
+
+    const playMusic = () => {
+
+        music.play()
+        .then(() => {
+            console.log("Music started");
+        })
+        .catch(() => {
+            console.log("Autoplay blocked");
+        });
+
+    };
+
+    playMusic();
+
+    document.addEventListener("click", playMusic, { once:true });
+
+});
+
+        /* STAR BACKGROUND */
+
+        const canvas = document.getElementById("starCanvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const stars = [];
+
+        class Star{
+
+            constructor(){
+
+                this.x = Math.random()*canvas.width;
+                this.y = Math.random()*canvas.height;
+
+                this.radius = Math.random()*2;
+
+                this.speed = Math.random()*0.5;
+
+                this.opacity = Math.random();
+
+            }
+
+            draw(){
+
+                ctx.beginPath();
+
+                ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+
+                ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
+
+                ctx.fill();
+
+            }
+
+            update(){
+
+                this.y += this.speed;
+
+                if(this.y > canvas.height){
+
+                    this.y = 0;
+                    this.x = Math.random()*canvas.width;
+
+                }
+
+                this.draw();
+
+            }
+
+        }
+
+        for(let i=0;i<200;i++){
+
+            stars.push(new Star());
+
+        }
+
+        function animate(){
+
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+
+            stars.forEach(star => {
+                star.update();
+            });
+
+            requestAnimationFrame(animate);
+
+        }
+
+        animate();
+
+        /* ANIMATION */
+
+        window.onload = () => {
+
+            gsap.to(".title",{
+                opacity:1,
+                y:-20,
+                duration:2
+            });
+
+            gsap.to(".message",{
+                opacity:1,
+                y:-10,
+                delay:1.5,
+                duration:2
+            });
+
+            gsap.to(".btn",{
+                opacity:1,
+                scale:1,
+                delay:2.5,
+                duration:1.5,
+                ease:"elastic.out(1,0.5)"
+            });
+
+        }
+
+        /* BUTTON EFFECT */
+
+        document.getElementById("btn").addEventListener("click",()=>{
+
+            for(let i=0;i<20;i++){
+
+                createConfetti();
+
+            }
+
+        });
+
+        function createConfetti(){
+
+            const confetti = document.createElement("div");
+
+            confetti.style.position = "fixed";
+            confetti.style.width = "10px";
+            confetti.style.height = "10px";
+
+            confetti.style.background =
+                `hsl(${Math.random()*360},100%,50%)`;
+
+            confetti.style.left =
+                Math.random()*window.innerWidth+"px";
+
+            confetti.style.top = "-10px";
+
+            confetti.style.borderRadius = "50%";
+
+            confetti.style.zIndex = "999";
+
+            document.body.appendChild(confetti);
+
+            gsap.to(confetti,{
+
+                y:window.innerHeight+100,
+                x:(Math.random()-.5)*300,
+                rotation:720,
+                duration:4,
+                ease:"power2.out",
+
+                onComplete:()=>{
+
+                    confetti.remove();
+
+                }
+
+            });
+
+        }
+
+      /* FIREWORK EFFECT */
+
+const fireworkCanvas = document.getElementById("fireworkCanvas");
+const fireworkCtx = fireworkCanvas.getContext("2d");
+
+fireworkCanvas.width = window.innerWidth;
+fireworkCanvas.height = window.innerHeight;
+
+let fireworks = [];
+
+class Firework{
+
+    constructor(x,y,color){
+
+        this.x = x;
+        this.y = y;
+        this.color = color;
+
+        this.radius = Math.random()*3+2;
+
+        this.speedX = (Math.random()-0.5)*8;
+        this.speedY = (Math.random()-0.5)*8;
+
+        this.alpha = 1;
+
+    }
+
+    draw(){
+
+        fireworkCtx.save();
+
+        fireworkCtx.globalAlpha = this.alpha;
+
+        fireworkCtx.beginPath();
+
+        fireworkCtx.arc(
+            this.x,
+            this.y,
+            this.radius,
+            0,
+            Math.PI*2
+        );
+
+        fireworkCtx.fillStyle = this.color;
+
+        fireworkCtx.fill();
+
+        fireworkCtx.restore();
+
+    }
+
+    update(){
+
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        this.alpha -= 0.01;
+
+        this.draw();
+
+    }
+
+}
+
+function createFirework(){
+
+    const x = Math.random()*window.innerWidth;
+    const y = Math.random()*window.innerHeight/2;
+
+    const colors = [
+        "#ff0080",
+        "#00f0ff",
+        "#ffd700",
+        "#7c3aed",
+        "#ffffff"
+    ];
+
+    for(let i=0;i<80;i++){
+
+        fireworks.push(
+            new Firework(
+                x,
+                y,
+                colors[Math.floor(Math.random()*colors.length)]
+            )
+        );
+
+    }
+
+}
+
+function animateFireworks(){
+
+    fireworkCtx.clearRect(
+        0,
+        0,
+        fireworkCanvas.width,
+        fireworkCanvas.height
+    );
+
+    fireworks.forEach((firework,index)=>{
+
+        if(firework.alpha <= 0){
+
+            fireworks.splice(index,1);
+
+        }else{
+
+            firework.update();
+
+        }
+
+    });
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+animateFireworks();
+
+setInterval(createFirework,1500);
+
+
+/* FLOWER PETALS */
+
+const petalCanvas = document.getElementById("petalCanvas");
+const petalCtx = petalCanvas.getContext("2d");
+
+petalCanvas.width = window.innerWidth;
+petalCanvas.height = window.innerHeight;
+
+const petals = [];
+
+class Petal{
+
+    constructor(){
+
+        this.x = Math.random()*petalCanvas.width;
+        this.y = Math.random()*petalCanvas.height;
+
+        this.size = Math.random()*10+10;
+
+        this.speedY = Math.random()*2+1;
+
+        this.speedX = Math.random()*2-1;
+
+        this.rotation = Math.random()*360;
+
+    }
+
+    draw(){
+
+        petalCtx.save();
+
+        petalCtx.translate(this.x,this.y);
+
+        petalCtx.rotate(this.rotation);
+
+        petalCtx.beginPath();
+
+        petalCtx.fillStyle = "pink";
+
+        petalCtx.ellipse(
+            0,
+            0,
+            this.size,
+            this.size/2,
+            0,
+            0,
+            Math.PI*2
+        );
+
+        petalCtx.fill();
+
+        petalCtx.restore();
+
+    }
+
+    update(){
+
+        this.y += this.speedY;
+
+        this.x += this.speedX;
+
+        this.rotation += 0.01;
+
+        if(this.y > petalCanvas.height){
+
+            this.y = -20;
+            this.x = Math.random()*petalCanvas.width;
+
+        }
+
+        this.draw();
+
+    }
+
+}
+
+for(let i=0;i<40;i++){
+
+    petals.push(new Petal());
+
+}
+
+function animatePetals(){
+
+    petalCtx.clearRect(
+        0,
+        0,
+        petalCanvas.width,
+        petalCanvas.height
+    );
+
+    petals.forEach(petal=>{
+
+        petal.update();
+
+    });
+
+    requestAnimationFrame(animatePetals);
+
+}
+
+animatePetals();
+    </script>
+
+</body>
+</html>
